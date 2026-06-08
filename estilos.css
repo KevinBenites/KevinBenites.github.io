@@ -587,13 +587,140 @@ a {
 }
 
 @media (max-width: 600px) {
-    .nav-links {
+/*    .nav-links {
         display: none;
-    }
+    }*/
     .hero-services {
         grid-template-columns: 1fr;
     }
     .brands-grid {
         justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   MENÚ HAMBURGUESA INTERACTIVO (SOLO CSS - SIN JAVASCRIPT)
+   ========================================================================== */
+
+/* Ocultar el checkbox y el icono en computadoras */
+.menu-checkbox, .menu-icon-btn {
+    display: none;
+}
+
+/* Reglas especiales cuando la pantalla es de celular */
+@media (max-width: 768px) {
+    /* Hacer que la barra de navegación mantenga su posición relativa */
+    .navbar {
+        position: relative;
+        z-index: 100;
+    }
+
+    /* Mostrar el botón del icono (las tres barras) */
+    .menu-icon-btn {
+        display: block;
+        font-size: 24px;
+        color: #ffffff;
+        cursor: pointer;
+        z-index: 101;
+    }
+
+    /* Por defecto, ocultamos la cruz (X) y mostramos las tres líneas (☰) */
+    .menu-icon-btn .icon-close {
+        display: none;
+    }
+
+    /* Estilo del menú flotante para celular */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        
+        /* Posicionamiento absoluto para que flote sobre el contenido */
+        position: absolute;
+        top: 80px;
+        right: 0;
+        background-color: rgba(18, 18, 18, 0.98);
+        border: 1px solid #222222;
+        width: 240px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        
+        /* Estado inicial: Oculto y un poco invisible para la animación */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* El botón blanco dentro del menú móvil se adapta a lo ancho */
+    .btn-nav {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* ==========================================
+       LA MAGIA DEL CLICK: Cuando el checkbox se activa 
+       ========================================== */
+    
+    /* 1. Mostramos el menú con una animación fluida hacia abajo */
+    .menu-checkbox:checked ~ .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* 2. Ocultamos el icono de las tres barras */
+    .menu-checkbox:checked ~ .menu-icon-btn .icon-open {
+        display: none;
+    }
+
+    /* 3. Mostramos la cruz (X) para que sepan cómo cerrar el menú */
+    .menu-checkbox:checked ~ .menu-icon-btn .icon-close {
+        display: inline-block;
+        color: #ff4500; /* Cambia a naranja al abrirse */
+    }
+}
+
+/* ==========================================================================
+   BOTÓN VOLVER ARRIBA (SOLO CSS)
+   ========================================================================== */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #161616;
+    color: #ffffff;
+    border: 1px solid #2e2e2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    z-index: 999; /* Se asegura de estar por encima de todo el contenido */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Efecto al pasar el cursor (Hover) */
+.btn-back-to-top:hover {
+    background-color: #ff4500; /* Cambia al naranja de la marca */
+    border-color: #ff4500;
+    color: #ffffff;
+    transform: translateY(-5px); /* Pequeño salto interactivo hacia arriba */
+    box-shadow: 0 15px 30px rgba(255, 69, 0, 0.3);
+}
+
+/* Ajuste sutil para pantallas de celulares pequeños */
+@media (max-width: 480px) {
+    .btn-back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
     }
 }
